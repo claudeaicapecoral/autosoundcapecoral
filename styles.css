@@ -66,6 +66,19 @@ header {
 .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
 .menu-toggle span { display: block; width: 20px; height: 1.5px; background: var(--text); margin: 5px 0; }
 
+/* HEADER FIT + TAP SIZE (2026-12-22) */
+.header-inner { max-width: 1160px; }
+.header-links a, .header-cta { white-space: nowrap; }
+.menu-toggle { min-width: 44px; min-height: 44px; padding: 8px 12px; margin-right: -12px; }
+@media (max-width: 1024px) {
+  .menu-toggle { display: block; }
+  .header-right { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 8px 24px 16px; flex-direction: column; align-items: stretch; gap: 12px; }
+  .header-right.open { display: flex; }
+  .header-links { flex-direction: column; gap: 0; }
+  .header-links a { display: block; padding: 12px 0; font-size: 1rem; }
+  .header-cta { text-align: center; padding: 12px 20px; }
+}
+
 /* HERO */
 .hero { max-width: 960px; margin: 0 auto; padding: 80px 24px 60px; text-align: center; }
 .hero h1 { font-size: 2.8rem; font-weight: 700; letter-spacing: -1px; line-height: 1.15; margin-bottom: 16px; }

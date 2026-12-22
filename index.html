@@ -571,6 +571,39 @@
     .chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
     .chip { display: inline-block; border: 1px solid var(--border); border-radius: 999px; padding: 8px 16px; font-size: 0.85rem; font-weight: 500; color: var(--text-secondary); text-decoration: none; transition: all 0.15s; }
     .chip:hover { border-color: var(--text); color: var(--text); }
+
+    /* HEADER FIT + TAP SIZE (2026-12-22) */
+    .header-inner { max-width: 1160px; }
+    .header-links a, .header-cta { white-space: nowrap; }
+    .menu-toggle { min-width: 44px; min-height: 44px; padding: 8px 12px; margin-right: -12px; }
+    @media (max-width: 1024px) {
+      .menu-toggle { display: block; }
+      .header-right { display: none; position: absolute; top: 76px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); padding: 8px 24px 16px; flex-direction: column; align-items: stretch; gap: 12px; }
+      .header-right.open { display: flex; }
+      .header-links { flex-direction: column; gap: 0; }
+      .header-links a { display: block; padding: 12px 0; font-size: 1rem; }
+      .header-cta { text-align: center; padding: 12px 20px; }
+    }
+
+    /* HERO TRUST + RECENT WORK + REAL REVIEWS (2026-12-22) */
+    .hero-eyebrow { font-size: 0.85rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 12px; }
+    .hero-rating { display: inline-flex; align-items: center; gap: 8px; margin: 0 auto 20px; font-size: 0.95rem; font-weight: 600; color: var(--text); text-decoration: none; }
+    .hero-rating .stars, .review-stars { color: #e0a800; letter-spacing: 1px; }
+    .hero-rating span.n { border-bottom: 1.5px solid var(--yellow); }
+    .work { max-width: 960px; margin: 0 auto; padding: 0 24px 56px; }
+    .work-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; }
+    .work-head h2 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.3px; }
+    .work-head a { font-size: 0.9rem; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1.5px solid var(--yellow); }
+    .work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .work-grid a { display: block; border-radius: var(--radius); overflow: hidden; background: var(--bg-subtle); }
+    .work-grid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+    .review-card { display: flex; flex-direction: column; }
+    .review-card blockquote { color: var(--text); flex: 1; }
+    @media (max-width: 640px) {
+      .work-grid { grid-template-columns: repeat(2, 1fr); }
+      .work-grid a:nth-child(n+5) { display: none; }
+      .hero-rating { font-size: 0.9rem; }
+    }
   </style>
 
   <script type="application/ld+json">
@@ -679,7 +712,7 @@
       <a href="#" class="header-logo">
         <img src="logo.jpg" alt="Auto Sound Cape Coral" width="1024" height="273">
       </a>
-      <button class="menu-toggle" onclick="document.querySelector('.header-right').classList.toggle('open')" aria-label="Menu">
+      <button class="menu-toggle" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
       <div class="header-right">
@@ -699,10 +732,10 @@
 
   <!-- HERO -->
   <div class="hero">
-    <div style="font-size:0.8rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px;">35+ Years of Auto Electronics in Cape Coral</div>
+    <div class="hero-eyebrow">35+ Years of Auto Electronics in Cape Coral</div>
     <h1>Automotive Electronics for Cape Coral &amp; Fort Myers</h1>
+    <a class="hero-rating" href="https://maps.google.com/?cid=14939473478863611435" target="_blank" rel="noopener" aria-label="Rated 4.6 out of 5 from 711 Google reviews"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span class="n">4.6 from 711 Google reviews</span></a>
     <p style="margin-bottom:12px;">Car audio, window tinting, marine stereos, key fobs, CarPlay, dash cams, remote start, and vehicle electronics installed at our Cape Coral shop.</p>
-    <p style="margin-bottom:12px;">One place for all the electronics in your car: window tint, car audio, Apple CarPlay, key fobs, and dash cams.</p>
     <p style="font-size:0.95rem;font-weight:600;color:var(--text);margin:0 auto 12px;">Serving Cape Coral, Fort Myers, and nearby Southwest Florida communities &middot; <a href="https://maps.google.com/?cid=14939473478863611435" target="_blank" rel="noopener" style="color:var(--text);text-decoration:underline;">See Our Location</a></p>
     <a href="tel:2395428830" class="hero-cta">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
@@ -710,6 +743,19 @@
     </a>
     <div style="margin-top:16px;font-size:0.92rem;"><a href="sms:+12395428830" style="color:var(--text);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--yellow);padding-bottom:1px;">&#128172; Prefer to text? Message us at 239-542-8830</a></div>
     <div class="hero-sub">Walk-ins welcome &middot; Mon-Sat 9AM-5PM &middot; 1118 Cape Coral Pkwy E &middot; Serving Fort Myers, Lehigh Acres &amp; all of SWFL</div>
+  </div>
+
+  <!-- RECENT WORK (real shop photos) -->
+  <div class="work">
+    <div class="work-head"><h2>Recent work in our shop</h2><a href="window-tinting.html">See more &rarr;</a></div>
+    <div class="work-grid">
+      <a href="window-tinting.html"><img src="images/window-tint-tesla-model-3-cape-coral.jpg" width="814" height="1100" loading="lazy" decoding="async" alt="White Tesla Model 3 with fresh ceramic window tint at Auto Sound in Cape Coral"></a>
+      <a href="car-audio.html"><img src="images/car-audio-mercedes-head-unit-cape-coral.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Mercedes getting a new touchscreen head unit installed at Auto Sound in Cape Coral"></a>
+      <a href="window-tinting.html"><img src="images/window-tint-kia-sorento-install-cape-coral.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Auto Sound technician installing window tint on a blue Kia Sorento X-Line in Cape Coral"></a>
+      <a href="led-lighting.html"><img src="images/car-audio-tesla-led-cape-coral.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Tesla interior with custom ambient LED lighting installed at Auto Sound Cape Coral"></a>
+      <a href="window-tinting.html"><img src="images/window-tint-dodge-challenger-cape-coral.jpg" width="760" height="1100" loading="lazy" decoding="async" alt="Dodge Challenger getting window tint installed in the Auto Sound Cape Coral shop"></a>
+      <a href="car-audio.html"><img src="images/car-audio-classic-hot-rod-cape-coral.jpg" width="900" height="1200" loading="lazy" decoding="async" alt="Classic red hot rod and a BMW X3 M in the Auto Sound Cape Coral shop"></a>
+    </div>
   </div>
 
   <!-- STATS -->
@@ -918,21 +964,27 @@
   <!-- REVIEWS -->
   <div class="reviews" id="reviews">
     <div class="reviews-header">
-      <h2>What We're Known For</h2>
-      <p>See what customers say about our installation work on <a href="https://maps.google.com/?cid=14939473478863611435" target="_blank" rel="noopener" style="color:var(--text);font-weight:600;text-decoration:underline;">Google</a>.</p>
+      <h2>What Customers Say</h2>
+      <p>Rated 4.6 out of 5 from 711 reviews on <a href="https://maps.google.com/?cid=14939473478863611435" target="_blank" rel="noopener" style="color:var(--text);font-weight:600;text-decoration:underline;">Google</a>. A few recent ones, word for word:</p>
     </div>
     <div class="reviews-list">
       <div class="review-card">
-        <blockquote>Clean, factory-look installs with tidy, hidden wiring &mdash; stereos, CarPlay, cameras, and marine systems done right the first time.</blockquote>
-        <div class="review-author">Clean installs</div>
+        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>really easy to make an appointment with via text, they tinted my windows in a couple hours and I was good to go. it&rsquo;s made a huge difference for me while driving in the daylight and the job they did looks really good.</blockquote>
+        <div class="review-author">L M</div>
+        <div class="review-source">Google review &middot; Nov 2026</div>
       </div>
       <div class="review-card">
-        <blockquote>Honest, upfront quotes with no hidden fees. Key fobs, tint, and audio for a fraction of what the dealership charges.</blockquote>
-        <div class="review-author">Fair pricing</div>
+        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>Auto Sound Cape Coral installed a sub woofer and amp in my Honda Accord. I am very happy with the work they did. I brought my spouses vehicle the following week for the same set up. I would and will recommend this shop to anyone needing this service.</blockquote>
+        <div class="review-author">Kenneth</div>
+        <div class="review-source">Google review &middot; Dec 2026</div>
       </div>
       <div class="review-card">
-        <blockquote>Most jobs done the same day. Walk in six days a week and drive out with it handled &mdash; no long waits, no runaround.</blockquote>
-        <div class="review-author">Same-day service</div>
+        <div class="review-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <blockquote>Had a front and rear dashcam installed at Auto Sound in Cape Coral and couldn&rsquo;t be happier. The installation was clean and professional, with all wiring hidden and everything working perfectly. Great customer service, quality workmanship, and fair pricing. Highly recommend Auto Sound for dashcam installations!</blockquote>
+        <div class="review-author">Corinne</div>
+        <div class="review-source">Google review &middot; Dec 2026</div>
       </div>
     </div>
     <p class="review-cta">Had a great experience with us? <a href="https://maps.google.com/?cid=14939473478863611435" target="_blank" rel="noopener">Leave us a Google review &rarr;</a></p>
@@ -1050,8 +1102,9 @@
         }
       });
     });
-    document.querySelector('.menu-toggle').addEventListener('click', () => {
-      document.querySelector('.header-right').classList.toggle('open');
+    document.querySelector('.menu-toggle').addEventListener('click', (e) => {
+      const open = document.querySelector('.header-right').classList.toggle('open');
+      e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     document.querySelectorAll('.header-links a, .header-cta').forEach(a => {
       a.addEventListener('click', () => document.querySelector('.header-right').classList.remove('open'));
